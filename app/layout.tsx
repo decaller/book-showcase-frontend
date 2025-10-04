@@ -3,7 +3,7 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SiteFooter } from "@/components/site-footer"; // 1. Import the new component
-
+import { SiteHeader } from "@/components/site-header"
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -29,6 +29,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <div className="relative flex min-h-screen flex-col">
+            <SiteHeader />
             <main className="flex-grow">{children}</main>
             <SiteFooter /> {/* 2. Use the component here */}
           </div>
