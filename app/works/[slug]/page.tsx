@@ -1,58 +1,75 @@
-// "use client";
+// page.tsx
 
 import client, { STRAPI_URL } from "@/lib/strapi";
-// import { useEffect, useState } from "react";
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { IconDownload, IconShare, IconEye } from "@tabler/icons-react";
 import { Separator } from "@/components/ui/separator";
-import { CheckDownloadButton } from "@/components/check-download-button";
+import { Button } from "@/components/ui/button";
+import { IconDownload } from "@tabler/icons-react";
+import { ShareButton } from "@/components/share-button";
 
+// Type definition for a single photo in the gallery
+type Photo = {
+  id: number;
+  url: string;
+  alternativeText: string | null;
+};
+
+// Type definition for a media file (like the cover image or digital file)
+type MediaFile = {
+  url: string;
+};
+
+// Type definition for the main 'karya' object
+type Karya = {
+  Nama: string;
+  Pembuat: string;
+  DeskripsiLengkap: string;
+  DeskripsiSingkat: string;
+  CoverKarya: MediaFile | null;
+  KaryaDigital: MediaFile | null;
+  Foto: Photo[];
+};
+
+
+// This is a Server Component, so it can be async.
 export default async function WorkDetailPage({ params }: { params: { slug: string } }) {
+  // Destructure slug from params, awaiting it as required by the error
+  const { slug } = await params;
 
-  const page = await client.collection('karya-karya').find({
-    populate: ['CoverKarya','KaryaDigital','Foto'],
-    filters: { slug: { $eq: params.slug } }
-})
-  console.log(page.data)
+  // 1. Fetch the data from your collection using the slug variable
+  const response = await client.collection('karya-karya').find({
+    populate: ['CoverKarya', 'KaryaDigital', 'Foto'],
+    filters: { slug: { $eq: slug } }
+  });
 
-  // // State for counters to make them interactive
-  // const [downloads, setDownloads] = useState(work.downloads);
-  // const [shares, setShares] = useState(work.shares);
+  // 2. Add a check in case no work is found for the given slug
+  if (!response.data || response.data.length === 0) {
+    return (
+      <div className="container mx-auto text-center py-20">
+        <h1 className="text-2xl font-bold">Karya Tidak Ditemukan</h1>
+        <p>Maaf, kami tidak dapat menemukan karya yang Anda cari.</p>
+      </div>
+    );
+  }
 
-  // // State to hold the formatted numbers, preventing hydration mismatch
-  // const [formattedDownloads, setFormattedDownloads] = useState(
-  //   work.downloads.toString()
-  // );
-  // const [formattedShares, setFormattedShares] = useState(work.shares.toString());
-  // const [formattedViews, setFormattedViews] = useState(work.views.toString());
+  // 3. Extract and cast the single work object to the correct type
+  const karya = response.data[0] as unknown as Karya;
 
-  // // Format numbers on the client side after mounting to avoid hydration errors
-  // useEffect(() => {
-  //   setFormattedDownloads(downloads.toLocaleString());
-  //   setFormattedShares(shares.toLocaleString());
-  //   setFormattedViews(work.views.toLocaleString());
-  // }, [downloads, shares, work.views]);
+  // 4. Create the full URL for the cover image
+  const coverImageUrl = karya.CoverKarya?.url
+    ? `${STRAPI_URL}${karya.CoverKarya.url}`
+    : "https://placehold.co/600x900/6366f1/FFFFFF?text=No+Image"; // Fallback
 
-  // const handleDownload = () => {
-  //   // In a real app, you would also trigger the file download here
-  //   setDownloads(downloads + 1);
-  // };
-
-  // const handleShare = () => {
-  //   // In a real app, you would open a share dialog here
-  //   navigator.clipboard.writeText(window.location.href);
-  //   alert("Link copied to clipboard!"); // Replace with a toast notification for better UX
-  //   setShares(shares + 1);
-  // };
+  // 5. Create the full URL for the downloadable file
+  const downloadUrl = karya.KaryaDigital?.url
+    ? `${STRAPI_URL}${karya.KaryaDigital.url}`
+    : null;
 
   return (
     <div className="container mx-auto max-w-5xl py-12 px-4 md:py-20">
@@ -62,52 +79,46 @@ export default async function WorkDetailPage({ params }: { params: { slug: strin
           <Image
             width={600}
             height={900}
-            src={work.image}
-            alt={`Cover of ${work.title}`}
+            src={coverImageUrl}
+            alt={`Cover of ${karya.Nama}`}
             className="rounded-lg shadow-2xl w-full max-w-xs md:max-w-full h-auto object-cover"
-            unoptimized
           />
         </div>
 
         {/* Right Column: Work Details */}
         <div className="md:col-span-2">
           <h1 className="text-4xl font-bold tracking-tight lg:text-5xl">
-            {work.title}
+            {karya.Nama}
           </h1>
           <p className="mt-2 text-xl text-muted-foreground">
-            by {work.writer}
+            Oleh {karya.Pembuat}
           </p>
-
-          {/* Stats Counters */}
-          {/* <div className="flex items-center gap-6 mt-6 text-sm text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <IconDownload className="h-5 w-5" />
-              <span>{formattedDownloads} Downloads</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <IconShare className="h-5 w-5" />
-              <span>{formattedShares} Shares</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <IconEye className="h-5 w-5" />
-              <span>{formattedViews} Views</span>
-            </div>
-          </div> */}
 
           <Separator className="my-8" />
 
-          {/* Action Buttons */}
-          {/* <CheckDownloadButton 
-                                pageUrl={singlePageUrl}
-                                fileUrl={karya.KaryaDigital?.url ? downloadUrl : null}
-                                // fileName={karya.Nama}
-                              /> */}
+          {/* Action Buttons Section */}
+          <div className="flex items-center gap-4">
+            {downloadUrl ? (
+                <Button asChild size="lg">
+                    <a href={downloadUrl} download>
+                    <IconDownload className="mr-2 h-5 w-5" />
+                    Unduh Karya
+                    </a>
+                </Button>
+            ) : (
+                <Button size="lg" disabled>
+                    <IconDownload className="mr-2 h-5 w-5" />
+                    Unduh Tidak Tersedia
+                </Button>
+            )}
+            <ShareButton title={karya.Nama}/>
+          </div>
 
           {/* Synopsis */}
           <div className="mt-10">
-            <h2 className="text-2xl font-semibold">Synopsis</h2>
-            <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-              {work.synopsis}
+            <h2 className="text-2xl font-semibold">Deskripsi</h2>
+            <p className="mt-4 text-base text-muted-foreground leading-relaxed whitespace-pre-line">
+              {karya.DeskripsiLengkap}
             </p>
           </div>
         </div>
@@ -116,17 +127,41 @@ export default async function WorkDetailPage({ params }: { params: { slug: strin
       {/* Author Information Card */}
       <Card className="mt-16">
         <CardHeader>
-          <CardTitle>About the Author</CardTitle>
+          <CardTitle>Tentang Pembuat</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex items-start gap-6">
             <div>
-              <h3 className="text-lg font-semibold">{work.writer}</h3>
-              <p className="text-muted-foreground">{work.writerBio}</p>
+              <h3 className="text-lg font-semibold">{karya.Pembuat}</h3>
+              <p className="text-muted-foreground">
+                {karya.DeskripsiSingkat}
+              </p>
             </div>
           </div>
         </CardContent>
       </Card>
+
+      {/* Bonus: Displaying the Photo Gallery */}
+      <div className="mt-16">
+        <h2 className="text-2xl font-semibold mb-6">Galeri Foto</h2>
+        {karya.Foto && karya.Foto.length > 0 ? (
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            {karya.Foto.map((photo) => (
+              <div key={photo.id} className="relative aspect-square">
+                <Image
+                  src={`${STRAPI_URL}${photo.url}`}
+                  alt={photo.alternativeText || `Gallery image for ${karya.Nama}`}
+                  fill
+                  className="rounded-lg object-cover"
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="text-muted-foreground">Tidak ada foto tersedia.</p>
+        )}
+      </div>
+
     </div>
   );
 }
