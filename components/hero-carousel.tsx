@@ -13,15 +13,61 @@ import { DotButton, useDotButton } from "@/components/ui/dots";
 import { Button } from "@/components/ui/button";
 import { CheckDownloadButton } from "@/components/check-download-button";
 
+// --- TYPE DEFINITIONS ---
 
-export function HeroCarousel({ karyaCarousel, welcomeHero }) {
+interface ImageFormat {
+  url: string;
+  width: number;
+  height: number;
+}
+
+interface ImageFormats {
+  large: ImageFormat;
+  small: ImageFormat;
+  medium: ImageFormat;
+  thumbnail: ImageFormat;
+}
+
+interface StrapiMedia {
+  id: number;
+  url: string;
+  alternativeText: string | null;
+  width: number | null;
+  height: number | null;
+  formats?: ImageFormats;
+}
+
+interface KaryaCarouselItem {
+  id: number;
+  slug: string;
+  Nama: string;
+  DeskripsiSingkat: string;
+  CoverKarya: StrapiMedia;
+  GambarBackdrop: StrapiMedia;
+  KaryaDigital?: StrapiMedia; 
+}
+
+interface WelcomeHero {
+  id: number;
+  KalimatHero: string;
+  DeskripsiHero: string;
+}
+
+interface HeroCarouselProps {
+  karyaCarousel: KaryaCarouselItem[];
+  welcomeHero: WelcomeHero;
+}
+
+// --- COMPONENT ---
+
+export function HeroCarousel({ karyaCarousel, welcomeHero }: HeroCarouselProps) {
   const [api, setApi] = React.useState<CarouselApi>();
   const { selectedIndex, scrollSnaps, onDotButtonClick } = useDotButton(api);
-  const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_API_URL || "http://127.0.0.1:1337"
+  const STRAPI_URL =
+    process.env.NEXT_PUBLIC_STRAPI_API_URL || "http://127.0.0.1:1337";
 
-  // Ensure props are available to prevent errors on initial render
   if (!karyaCarousel || !welcomeHero) {
-    return null; // or a loading skeleton
+    return null;
   }
 
   return (
@@ -40,9 +86,7 @@ export function HeroCarousel({ karyaCarousel, welcomeHero }) {
         className="w-full"
       >
         <CarouselContent>
-          {/* Create slides: 1 for welcome + the number of works */}
           {Array.from({ length: 1 + karyaCarousel.length }).map((_, index) => {
-            // For slides after the first one, get the corresponding work item
             const karyaItem = index > 0 ? karyaCarousel[index - 1] : null;
 
             return (
@@ -52,19 +96,18 @@ export function HeroCarousel({ karyaCarousel, welcomeHero }) {
                   style={{
                     backgroundImage: `url('${
                       index === 0
-                        // Use a placeholder or a static image for the welcome slide
                         ? "https://placehold.co/1600x900/000000/FFFFFF?text=Selamat+Datang"
-                        // Use the backdrop image for the work slides
-                        : `${STRAPI_URL}${karyaItem.GambarBackdrop.formats.large.url}`
+                        // Add a check to ensure karyaItem and its properties exist before accessing them
+                        : karyaItem?.GambarBackdrop?.formats?.large?.url
+                        ? `${STRAPI_URL}${karyaItem.GambarBackdrop.formats.large.url}`
+                        : "https://placehold.co/1600x900/CCCCCC/FFFFFF?text=Image+Not+Found"
                     }')`,
                   }}
                 >
                   <div className="absolute inset-0 bg-black bg-opacity-60" />
                   <div className="relative z-10 flex items-center justify-center h-full text-white">
                     <div className="container mx-auto px-4">
-                      {/* --- Conditional Slide Content --- */}
                       {index === 0 ? (
-                        // First slide: Welcome Message
                         <div className="text-center">
                           <h1 className="text-4xl md:text-6xl font-bold mb-4 leading-tight">
                             {welcomeHero.KalimatHero}
@@ -77,13 +120,12 @@ export function HeroCarousel({ karyaCarousel, welcomeHero }) {
                           </Button>
                         </div>
                       ) : (
-                        // Other slides: Work Showcase, check if karyaItem exists
                         karyaItem && (
                           <div className="grid grid-cols-1 md:grid-cols-5 gap-8 items-center">
                             <div className="md:col-span-2 flex justify-center">
                               <Image
-                                width={300} // Adjust width as needed
-                                height={450} // Adjust height as needed
+                                width={300}
+                                height={450}
                                 src={`${STRAPI_URL}${karyaItem.CoverKarya.url}`}
                                 alt={`Cover for ${karyaItem.Nama}`}
                                 className="rounded-lg shadow-2xl w-auto max-h-[45vh]"
@@ -98,10 +140,13 @@ export function HeroCarousel({ karyaCarousel, welcomeHero }) {
                                 {karyaItem.DeskripsiSingkat}
                               </p>
                               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                                <CheckDownloadButton 
+                                <CheckDownloadButton
                                   pageUrl={`/works/${karyaItem.slug}`}
-                                  fileUrl={karyaItem.KaryaDigital?.url ? `${STRAPI_URL}${karyaItem.KaryaDigital?.url}` : null}
-                                  // fileName={karya.Nama}
+                                  fileUrl={
+                                    karyaItem.KaryaDigital?.url
+                                      ? `${STRAPI_URL}${karyaItem.KaryaDigital.url}`
+                                      : null
+                                  }
                                 />
                               </div>
                             </div>
