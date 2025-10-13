@@ -1,6 +1,7 @@
-"use client";
+// "use client";
 
-import { useEffect, useState } from "react";
+import client, { STRAPI_URL } from "@/lib/strapi";
+// import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,52 +14,45 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { IconDownload, IconShare, IconEye } from "@tabler/icons-react";
 import { Separator } from "@/components/ui/separator";
+import { CheckDownloadButton } from "@/components/check-download-button";
 
-// Placeholder data for a single work - in a real app, you'd fetch this based on the [slug]
-const work = {
-  title: "Echoes of the Past",
-  writer: "Andi Pratama",
-  image: "https://placehold.co/600x900/6366f1/FFFFFF?text=Echoes+of+the+Past",
-  synopsis:
-    "In a world where memories can be relived, a young historian stumbles upon a forgotten echo that threatens to unravel the fabric of reality. He must navigate a labyrinth of phantom timelines and confront the ghosts of his own past to prevent a catastrophic future. 'Echoes of the Past' is a thrilling journey through time, identity, and the choices that define us.",
-  downloads: 1254,
-  shares: 312,
-  views: 8430,
-  writerImage: "https://github.com/shadcn.png",
-  writerBio:
-    "Andi Pratama is a talented young author from Class IX at SMP IT Insan Taqwa. With a passion for science fiction and history, Andi crafts stories that are both thought-provoking and deeply human.",
-};
+export default async function WorkDetailPage({ params }: { params: { slug: string } }) {
 
-export default function WorkDetailPage({ params }: { params: { slug: string } }) {
-  // State for counters to make them interactive
-  const [downloads, setDownloads] = useState(work.downloads);
-  const [shares, setShares] = useState(work.shares);
+  const page = await client.collection('karya-karya').find({
+    populate: ['CoverKarya','KaryaDigital','Foto'],
+    filters: { slug: { $eq: params.slug } }
+})
+  console.log(page.data)
 
-  // State to hold the formatted numbers, preventing hydration mismatch
-  const [formattedDownloads, setFormattedDownloads] = useState(
-    work.downloads.toString()
-  );
-  const [formattedShares, setFormattedShares] = useState(work.shares.toString());
-  const [formattedViews, setFormattedViews] = useState(work.views.toString());
+  // // State for counters to make them interactive
+  // const [downloads, setDownloads] = useState(work.downloads);
+  // const [shares, setShares] = useState(work.shares);
 
-  // Format numbers on the client side after mounting to avoid hydration errors
-  useEffect(() => {
-    setFormattedDownloads(downloads.toLocaleString());
-    setFormattedShares(shares.toLocaleString());
-    setFormattedViews(work.views.toLocaleString());
-  }, [downloads, shares, work.views]);
+  // // State to hold the formatted numbers, preventing hydration mismatch
+  // const [formattedDownloads, setFormattedDownloads] = useState(
+  //   work.downloads.toString()
+  // );
+  // const [formattedShares, setFormattedShares] = useState(work.shares.toString());
+  // const [formattedViews, setFormattedViews] = useState(work.views.toString());
 
-  const handleDownload = () => {
-    // In a real app, you would also trigger the file download here
-    setDownloads(downloads + 1);
-  };
+  // // Format numbers on the client side after mounting to avoid hydration errors
+  // useEffect(() => {
+  //   setFormattedDownloads(downloads.toLocaleString());
+  //   setFormattedShares(shares.toLocaleString());
+  //   setFormattedViews(work.views.toLocaleString());
+  // }, [downloads, shares, work.views]);
 
-  const handleShare = () => {
-    // In a real app, you would open a share dialog here
-    navigator.clipboard.writeText(window.location.href);
-    alert("Link copied to clipboard!"); // Replace with a toast notification for better UX
-    setShares(shares + 1);
-  };
+  // const handleDownload = () => {
+  //   // In a real app, you would also trigger the file download here
+  //   setDownloads(downloads + 1);
+  // };
+
+  // const handleShare = () => {
+  //   // In a real app, you would open a share dialog here
+  //   navigator.clipboard.writeText(window.location.href);
+  //   alert("Link copied to clipboard!"); // Replace with a toast notification for better UX
+  //   setShares(shares + 1);
+  // };
 
   return (
     <div className="container mx-auto max-w-5xl py-12 px-4 md:py-20">
@@ -85,7 +79,7 @@ export default function WorkDetailPage({ params }: { params: { slug: string } })
           </p>
 
           {/* Stats Counters */}
-          <div className="flex items-center gap-6 mt-6 text-sm text-muted-foreground">
+          {/* <div className="flex items-center gap-6 mt-6 text-sm text-muted-foreground">
             <div className="flex items-center gap-2">
               <IconDownload className="h-5 w-5" />
               <span>{formattedDownloads} Downloads</span>
@@ -98,21 +92,16 @@ export default function WorkDetailPage({ params }: { params: { slug: string } })
               <IconEye className="h-5 w-5" />
               <span>{formattedViews} Views</span>
             </div>
-          </div>
+          </div> */}
 
           <Separator className="my-8" />
 
           {/* Action Buttons */}
-          <div className="flex items-center gap-4">
-            <Button size="lg" onClick={handleDownload}>
-              <IconDownload className="mr-2 h-5 w-5" />
-              Download
-            </Button>
-            <Button size="lg" variant="outline" onClick={handleShare}>
-              <IconShare className="mr-2 h-5 w-5" />
-              Share
-            </Button>
-          </div>
+          {/* <CheckDownloadButton 
+                                pageUrl={singlePageUrl}
+                                fileUrl={karya.KaryaDigital?.url ? downloadUrl : null}
+                                // fileName={karya.Nama}
+                              /> */}
 
           {/* Synopsis */}
           <div className="mt-10">

@@ -53,7 +53,7 @@ export default async function AllWorksPage() {
           data.map((karya) => {
             // Construct the full URLs for the cover and the downloadable file
             const coverUrl = `${STRAPI_URL}${karya.CoverKarya?.url}`;
-            const singlePageUrl = `/karya/${karya.slug}`;
+            const singlePageUrl = `/works/${karya.slug}`;
             const downloadUrl = `${STRAPI_URL}${karya.KaryaDigital?.url}`;
 
             return (
