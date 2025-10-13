@@ -79,7 +79,7 @@ export function SectionCarousel({ karyaCarousel }: SectionCarouselProps) {
             >
               <div className="p-2">
                 <Card className="mt-12 bg-gradient-to-t from-primary/5 to-card shadow-lg">
-                  <div className="flex items-start gap-4 -mt-12 p-4">
+                  <div className="flex items-start gap-4 -mt-20 p-4">
                     <Image
                       width={96}
                       height={144}
@@ -92,7 +92,7 @@ export function SectionCarousel({ karyaCarousel }: SectionCarouselProps) {
                     />
                     <div className="pt-12">
                       {/* ✅ Use the dynamic title */}
-                      <h3 className="font-bold text-lg line-clamp-2">{karya.Nama}</h3>
+                      <h3 className="font-bold text-2xl line-clamp-2">{karya.Nama}</h3>
                       {/* ✅ Use the short description */}
                       <p className="text-sm text-muted-foreground mt-1 line-clamp-3">
                         {karya.DeskripsiSingkat}

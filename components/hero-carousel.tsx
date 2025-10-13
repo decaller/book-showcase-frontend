@@ -96,15 +96,15 @@ export function HeroCarousel({ karyaCarousel, welcomeHero }: HeroCarouselProps) 
                   style={{
                     backgroundImage: `url('${
                       index === 0
-                        ? "https://placehold.co/1600x900/000000/FFFFFF?text=Selamat+Datang"
+                        ? ""
                         // Add a check to ensure karyaItem and its properties exist before accessing them
                         : karyaItem?.GambarBackdrop?.formats?.large?.url
                         ? `${STRAPI_URL}${karyaItem.GambarBackdrop.formats.large.url}`
-                        : "https://placehold.co/1600x900/CCCCCC/FFFFFF?text=Image+Not+Found"
+                        : ""
                     }')`,
                   }}
                 >
-                  <div className="absolute inset-0 bg-black bg-opacity-60" />
+                  <div className="absolute inset-0 bg-black opacity-60" />
                   <div className="relative z-10 flex items-center justify-center h-full text-white">
                     <div className="container mx-auto px-4">
                       {index === 0 ? (

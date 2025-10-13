@@ -24,6 +24,15 @@ export default async function Page() {
   const homePage = await client.single('karya-home-page').find()
   console.log(homePage.data)
 
+  const testimoni = await client.collection("testimoni-testimoni").find({
+    populate: {
+      karya: {
+        populate: ["CoverKarya", "KaryaDigital"],
+      },
+    },
+  });
+  console.log(testimoni)
+
   // 1. Transform the array data first
 const formattedKarya = karya.data.slice(0, 4);
 
@@ -69,7 +78,7 @@ const formattedWelcomeHero = homePage.data;
               karyaCarousel = {karya.data}
             />
             <SectionCards 
-              testimoni-testimoni = {}
+              testimoni = {testimoni.data}
             />
           </div>
         </div>
