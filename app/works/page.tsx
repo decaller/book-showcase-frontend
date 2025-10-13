@@ -18,7 +18,7 @@ export default async function AllWorksPage() {
   const page = await client.collection('karya-karya').find({
     sort: 'TanggalPembuatan',
     populate: ['CoverKarya','KaryaDigital'], // populate media fields if needed
-    fields: ['slug','Nama', 'Pembuat','TanggalPembuatan','TipePembuat','DeskripsiSingkat','TipeKarya'], // only return the 'title' and 'image' fields
+    fields: ['slug','Nama', 'Pembuat','TanggalPembuatan','TipePembuat','DeskripsiSingkat','TipeKarya'],
   })
   const data = page.data
   console.log(data)
