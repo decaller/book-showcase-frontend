@@ -35,17 +35,16 @@ export default async function AllWorksPage() {
   const data = page.data
   console.log(data)
 
+  const nav = await client.single('karya-nav').find()
+  console.log(nav)
+
   return (
     <div className="container mx-auto py-12 px-4 md:py-20">
       {/* Page Header */}
       <div className="text-center mb-12">
         <h1 className="text-4xl font-bold tracking-tight lg:text-5xl">
-          All Student Works
+          {nav.data.JudulKarya}
         </h1>
-        <p className="mt-4 text-lg text-muted-foreground">
-          Browse the complete collection of stories and projects from our
-          talented students.
-        </p>
       </div>
 
       {/* Works Grid */}
