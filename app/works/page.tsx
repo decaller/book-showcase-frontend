@@ -6,6 +6,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge"; 
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
@@ -29,7 +30,7 @@ export default async function AllWorksPage() {
   const page = await client.collection('karya-karya').find({
     sort: 'TanggalPembuatan',
     populate: ['CoverKarya','KaryaDigital'], // populate media fields if needed
-    fields: ['Nama', 'TanggalPembuatan','TipePembuat','DeskripsiSingkat','TipeKarya'], // only return the 'title' and 'image' fields
+    fields: ['Nama', 'Pembuat','TanggalPembuatan','TipePembuat','DeskripsiSingkat','TipeKarya'], // only return the 'title' and 'image' fields
   })
   const data = page.data
   console.log(data)
@@ -53,29 +54,56 @@ export default async function AllWorksPage() {
           data.map((karya) => {
             // Construct the full URLs for the cover and the downloadable file
             const coverUrl = `${STRAPI_URL}${karya.CoverKarya?.url}`;
-            console.log(coverUrl)
+            const downloadUrl = `${STRAPI_URL}${karya.KaryaDigital?.url}`;
 
             return (
-              <Card key={karya.id} className="overflow-hidden shadow-lg flex flex-col">
-                {/* Image now uses data from Strapi */}
-                {karya.CoverKarya?.url && (
-                  <Image
-                    width={400}
-                    height={600}
-                    src={coverUrl}
-                    alt={`Cover of ${karya.Nama}`}
-                    className="w-full h-auto object-cover -mt-7" // Removed the negative margin for better alignment
-                  />
-                )}
-                {/* Content is wrapped in its own div with padding */}
-                <div className="p-4 flex flex-col flex-grow">
-                  <h3 className="font-bold text-lg">{karya.Nama}</h3>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    By: {karya.TipePembuat}
+              <Card key={karya.id} className="overflow-hidden shadow-lg flex flex-col group">
+                {/* --- ENHANCEMENT: Image container with relative positioning for the badge --- */}
+                <div className="relative">
+                  {karya.CoverKarya?.url && (
+                    <Image
+                      width={400}
+                      height={600}
+                      src={coverUrl}
+                      alt={`Cover of ${karya.Nama}`}
+                      className="w-full h-56 object-cover transition-transform duration-300 group-hover:scale-105 -mt-6"
+                    />
+                  )}
+                  
+                </div>
+                
+                <div className="p-4 pt-0 flex flex-col flex-grow">
+                  {/* --- NEW ELEMENT: TipeKarya & TipePembuat as a Badge --- */}
+                  {karya.TipeKarya && (
+                    <div className="-ml-1 flex flex-wrap gap-1 mb-3">
+                      {karya.TipePembuat && (
+                        <Badge variant="secondary">{karya.TipePembuat}</Badge>
+                      )}
+                      {karya.TipeKarya && (
+                        <Badge variant="secondary">{karya.TipeKarya}</Badge>
+                      )}
+                    </div>
+                  )}
+                  <h3 className="font-bold text-lg mb-2">{karya.Nama}</h3>
+                  
+                  {/* --- NEW ELEMENT: Date and Author metadata --- */}
+                  <div className="text-xs text-muted-foreground mb-3 space-x-2">
+                    <span>By {karya.Pembuat}</span>
+                    <span>•</span>
+                    <span>{karya.TanggalPembuatan}</span>
+                  </div>
+
+                  {/* --- NEW ELEMENT: Truncated Short Description --- */}
+                  <p className="text-sm text-gray-600 mb-4 line-clamp-5 flex-grow">
+                    {karya.DeskripsiSingkat}
                   </p>
-                  {/* Pass the download URL and file name to the button component */}
-                  <div className="mt-auto">
-                    <CheckDownloadButton/>
+                  
+                  <div className="mt-auto pt-4 border-t border-gray-200">
+                    {/* --- ENHANCEMENT: Pass required data to the download button --- */}
+                    <CheckDownloadButton 
+                      // fileUrl={karya.KaryaDigital?.url ? downloadUrl : null}
+                      // fileName={karya.Nama}
+                    />
                   </div>
                 </div>
               </Card>
