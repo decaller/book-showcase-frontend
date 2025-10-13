@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { IconCategory } from "@tabler/icons-react";
+import client, { STRAPI_URL } from "@/lib/strapi";
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const nav = await client.single('karya-nav').find()
+  console.log(nav)
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-14 items-center">
@@ -24,19 +27,19 @@ export function SiteHeader() {
               href="/works"
               className="transition-colors hover:text-foreground/80 text-foreground/60"
             >
-              All Works
+              {nav.data.JudulKarya}
             </Link>
             <Link
               href="/testimonials"
               className="transition-colors hover:text-foreground/80 text-foreground/60"
             >
-              All Testimonials
+              {nav.data.JudulTestimoni}
             </Link>
             <Link
               href="/about"
               className="transition-colors hover:text-foreground/80 text-foreground/60"
             >
-              About
+              {nav.data.JudulAbout}
             </Link>
           </nav>
         </div>
