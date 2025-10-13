@@ -3,9 +3,9 @@ const nextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: 'placehold.co',
-        port: '',
+        protocol: 'http',
+        hostname: '192.168.100.15',
+        port: '1337',
         pathname: '/**',
       },
       // You can add other domains here as well

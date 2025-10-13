@@ -1,3 +1,4 @@
+import client, { STRAPI_URL } from "@/lib/strapi";
 import {
   Card,
   CardContent,
@@ -10,53 +11,29 @@ import Image from "next/image";
 import Link from "next/link";
 import { CheckDownloadButton } from "@/components/check-download-button";
 
-// Placeholder data for works
-const works = [
+const realData = [
   {
-    title: "Echoes of the Past",
-    writer: "Andi Pratama",
-    image:
-      "https://placehold.co/400x600/6366f1/FFFFFF?text=Echoes+of+the+Past",
-    link: "#",
-  },
-  {
-    title: "Cybernetic Dreams",
-    writer: "Citra Kirana",
-    image:
-      "https://placehold.co/400x600/ec4899/FFFFFF?text=Cybernetic+Dreams",
-    link: "#",
-  },
-  {
-    title: "Jungle Whispers",
-    writer: "Bayu Aji",
-    image:
-      "https://placehold.co/400x600/22c55e/FFFFFF?text=Jungle+Whispers",
-    link: "#",
-  },
-  {
-    title: "The Last Archipelago",
-    writer: "Rina Amelia",
-    image:
-      "https://placehold.co/400x600/f97316/FFFFFF?text=The+Last+Archipelago",
-    link: "#",
-  },
-  {
-    title: "Secrets of the Silk Road",
-    writer: "Farhan Ghifari",
-    image:
-      "https://placehold.co/400x600/14b8a6/FFFFFF?text=Secrets+of+the+Silk+Road",
-    link: "#",
-  },
-  {
-    title: "City of a Thousand Lights",
-    writer: "Nadia Santika",
-    image:
-      "https://placehold.co/400x600/f59e0b/FFFFFF?text=City+of+Lights",
-    link: "#",
-  },
-];
+    "Nama": "Buku Contoh",
+    "TanggalPembuatan": "2025-09-01",
+    "TipePembuat": "Siswa",
+    "DeskripsiSingkat": "Matan Abu Syuja, yang juga dikenal dengan nama Al-Ghayah wa At-Taqrib atau Mukhtashar Abu Syuja, adalah sebuah kitab fikih ringkas yang menjadi salah satu rujukan utama bagi para penuntut ilmu dalam mazhab Syafi'i, terutama di kalangan pesantren di Indonesia.",
+    "TipeKarya": "Buku",
+    "CoverKarya": {
+      "url": "/uploads/covermtn_aby_shjae_6899c9eaeb.png",
+    }
+  }
+]
 
-export default function AllWorksPage() {
+export default async function AllWorksPage() {
+
+  const page = await client.collection('karya-karya').find({
+    sort: 'TanggalPembuatan',
+    populate: ['CoverKarya','KaryaDigital'], // populate media fields if needed
+    fields: ['Nama', 'TanggalPembuatan','TipePembuat','DeskripsiSingkat','TipeKarya'], // only return the 'title' and 'image' fields
+  })
+  const data = page.data
+  console.log(data)
+
   return (
     <div className="container mx-auto py-12 px-4 md:py-20">
       {/* Page Header */}
@@ -72,27 +49,43 @@ export default function AllWorksPage() {
 
       {/* Works Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-        {works.map((work, index) => (
-          <Card key={index} className="overflow-hidden shadow-lg flex flex-col">
-            {/* Image is now a direct child, extending to the top */}
-            <Image
-              width={400}
-              height={600}
-              src={work.image}
-              alt={`Cover of ${work.title}`}
-              className="w-full h-auto object-cover -mt-10"
-              unoptimized
-            />
-            {/* Content is wrapped in its own div with padding */}
-            <div className="p-4 flex flex-col flex-grow">
-              <h3 className="font-bold text-lg">{work.title}</h3>
-              <p className="text-sm text-muted-foreground mb-4">
-                {work.writer}
-              </p>
-              <CheckDownloadButton/>
-            </div>
-          </Card>
-        ))}
+        {data && data.length > 0 ? (
+          data.map((karya) => {
+            // Construct the full URLs for the cover and the downloadable file
+            const coverUrl = `${STRAPI_URL}${karya.CoverKarya?.url}`;
+            console.log(coverUrl)
+
+            return (
+              <Card key={karya.id} className="overflow-hidden shadow-lg flex flex-col">
+                {/* Image now uses data from Strapi */}
+                {karya.CoverKarya?.url && (
+                  <Image
+                    width={400}
+                    height={600}
+                    src={coverUrl}
+                    alt={`Cover of ${karya.Nama}`}
+                    className="w-full h-auto object-cover -mt-7" // Removed the negative margin for better alignment
+                  />
+                )}
+                {/* Content is wrapped in its own div with padding */}
+                <div className="p-4 flex flex-col flex-grow">
+                  <h3 className="font-bold text-lg">{karya.Nama}</h3>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    By: {karya.TipePembuat}
+                  </p>
+                  {/* Pass the download URL and file name to the button component */}
+                  <div className="mt-auto">
+                    <CheckDownloadButton/>
+                  </div>
+                </div>
+              </Card>
+            );
+          })
+        ) : (
+          <p className="col-span-full text-center text-muted-foreground">
+            No works found.
+          </p>
+        )}
       </div>
     </div>
   );
