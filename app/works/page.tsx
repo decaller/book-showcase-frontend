@@ -30,7 +30,7 @@ export default async function AllWorksPage() {
   const page = await client.collection('karya-karya').find({
     sort: 'TanggalPembuatan',
     populate: ['CoverKarya','KaryaDigital'], // populate media fields if needed
-    fields: ['Nama', 'Pembuat','TanggalPembuatan','TipePembuat','DeskripsiSingkat','TipeKarya'], // only return the 'title' and 'image' fields
+    fields: ['slug','Nama', 'Pembuat','TanggalPembuatan','TipePembuat','DeskripsiSingkat','TipeKarya'], // only return the 'title' and 'image' fields
   })
   const data = page.data
   console.log(data)
@@ -53,6 +53,7 @@ export default async function AllWorksPage() {
           data.map((karya) => {
             // Construct the full URLs for the cover and the downloadable file
             const coverUrl = `${STRAPI_URL}${karya.CoverKarya?.url}`;
+            const singlePageUrl = `/karya/${karya.slug}`;
             const downloadUrl = `${STRAPI_URL}${karya.KaryaDigital?.url}`;
 
             return (
@@ -100,7 +101,8 @@ export default async function AllWorksPage() {
                   <div className="mt-auto pt-4 border-t border-gray-200">
                     {/* --- ENHANCEMENT: Pass required data to the download button --- */}
                     <CheckDownloadButton 
-                      // fileUrl={karya.KaryaDigital?.url ? downloadUrl : null}
+                      pageUrl={singlePageUrl}
+                      fileUrl={karya.KaryaDigital?.url ? downloadUrl : null}
                       // fileName={karya.Nama}
                     />
                   </div>
