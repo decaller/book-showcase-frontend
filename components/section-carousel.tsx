@@ -3,7 +3,8 @@
 import * as React from "react";
 import Autoplay from "embla-carousel-autoplay";
 import Image from "next/image";
-import { Card, CardContent } from "@/components/ui/card";
+import Link from "next/link";
+import { Card } from "@/components/ui/card";
 import {
   Carousel,
   type CarouselApi,
@@ -14,54 +15,47 @@ import { DotButton, useDotButton } from "@/components/ui/dots";
 import { Button } from "@/components/ui/button";
 import { CheckDownloadButton } from "./check-download-button";
 
-const works = [
-  {
-    title: "The Shadow of the Wind",
-    writer: "Carlos Ruiz Zafón",
-    image: "https://placehold.co/300x450/333/EFEFEF?text=Work+1",
-    link: "#",
-  },
-  {
-    title: "Circe",
-    writer: "Madeline Miller",
-    image: "https://placehold.co/300x450/333/EFEFEF?text=Work+2",
-    link: "#",
-  },
-  {
-    title: "Project Hail Mary",
-    writer: "Andy Weir",
-    image: "https://placehold.co/300x450/333/EFEFEF?text=Work+3",
-    link: "#",
-  },
-  {
-    title: "The Midnight Library",
-    writer: "Matt Haig",
-    image: "https://placehold.co/300x450/333/EFEFEF?text=Work+4",
-    link: "#",
-  },
-  {
-    title: "Klara and the Sun",
-    writer: "Kazuo Ishiguro",
-    image: "https://placehold.co/300x450/333/EFEFEF?text=Work+5",
-    link: "#",
-  },
-  {
-    title: "Anxious People",
-    writer: "Fredrik Backman",
-    image: "https://placehold.co/300x450/333/EFEFEF?text=Work+6",
-    link: "#",
-  },
-];
+// --- TYPE DEFINITIONS ---
 
-export function SectionCarousel() {
+interface StrapiMedia {
+  id: number;
+  url: string;
+  alternativeText: string | null;
+}
+
+interface KaryaCarouselItem {
+  id: number;
+  slug: string;
+  Nama: string;
+  DeskripsiSingkat: string;
+  CoverKarya: StrapiMedia;
+  KaryaDigital?: StrapiMedia;
+}
+
+interface SectionCarouselProps {
+  karyaCarousel: KaryaCarouselItem[];
+}
+
+// --- COMPONENT ---
+
+export function SectionCarousel({ karyaCarousel }: SectionCarouselProps) {
   const [api, setApi] = React.useState<CarouselApi>();
   const { selectedIndex, scrollSnaps, onDotButtonClick } = useDotButton(api);
+  const STRAPI_URL =
+    process.env.NEXT_PUBLIC_STRAPI_API_URL || "http://127.0.0.1:1337";
+  
+  // Return null or a placeholder if there's no data to display
+  if (!karyaCarousel || karyaCarousel.length === 0) {
+    return null;
+  }
 
   return (
     <div className="px-4 lg:px-6">
-      <div className="flex items-center gap-4 mb-8">
+      <div className="flex items-center justify-between gap-4 mb-8">
         <h2 className="text-3xl font-bold">Karya-karya</h2>
-        <Button variant="outline">View All</Button>
+        <Button variant="outline" asChild>
+           <Link href="/karya">View All</Link>
+        </Button>
       </div>
       <Carousel
         setApi={setApi}
@@ -76,50 +70,46 @@ export function SectionCarousel() {
         ]}
         className="w-full"
       >
-        <CarouselContent>
-          {works.map((work, index) => (
+        <CarouselContent className="-ml-4">
+          {/* ✅ Map over your dynamic karyaCarousel data */}
+          {karyaCarousel.map((karya) => (
             <CarouselItem
-              key={index}
-              className="basis-full md:basis-1/2 lg:basis-1/3"
+              key={karya.id}
+              className="basis-full md:basis-1/2 lg:basis-1/3 pl-4"
             >
-              {/* The padding here provides horizontal spacing between cards */}
               <div className="p-2">
-                {/*
-          1. mt-12: Creates space above the card for the image to pop into.
-          2. Gradient: bg-gradient-to-t from-primary/5 to-card adds the background.
-          3. Shadow: shadow-lg gives the card itself a subtle shadow.
-          NOTE: The "overflow-hidden" class has been removed to allow the image to display outside the card's bounds.
-        */}
                 <Card className="mt-12 bg-gradient-to-t from-primary/5 to-card shadow-lg">
-                  {/*
-            This container holds the image and text.
-            1. -mt-12: This negative margin pulls the container UP, making it "pop out" of the top.
-            2. p-4: Replaces the need for CardContent padding here.
-          */}
-                  <div className="flex items-start gap-4 -mt-20 p-4">
+                  <div className="flex items-start gap-4 -mt-12 p-4">
                     <Image
                       width={96}
                       height={144}
-                      src={work.image}
-                      alt={`Cover of ${work.title}`}
+                      // ✅ Use the dynamic image URL
+                      src={`${STRAPI_URL}${karya.CoverKarya.url}`}
+                      // ✅ Use the dynamic title for alt text
+                      alt={`Cover of ${karya.Nama}`}
                       unoptimized
-                      // 1. w-24: Sets a fixed width.
-                      // 2. filter drop-shadow-lg: Adds the realistic shadow directly to the work image.
                       className="w-24 h-auto rounded-md object-cover filter drop-shadow-lg flex-shrink-0"
                     />
-                    <div className="pt-12 mt-5">
-                      {" "}
-                      {/* Adds padding to align text nicely within the card */}
-                      <h3 className="font-bold text-md">{work.title}</h3>
-                      <p className="text-sm text-muted-foreground mt-1">
-                        {work.writer}
+                    <div className="pt-12">
+                      {/* ✅ Use the dynamic title */}
+                      <h3 className="font-bold text-lg line-clamp-2">{karya.Nama}</h3>
+                      {/* ✅ Use the short description */}
+                      <p className="text-sm text-muted-foreground mt-1 line-clamp-3">
+                        {karya.DeskripsiSingkat}
                       </p>
                     </div>
                   </div>
 
-                  {/* This container holds the button, with its own padding */}
                   <div className="p-4 pt-0">
-                    <CheckDownloadButton/>
+                    {/* ✅ Re-enable and adapt the download button */}
+                    <CheckDownloadButton
+                      pageUrl={`/works/${karya.slug}`}
+                      fileUrl={
+                        karya.KaryaDigital?.url
+                          ? `${STRAPI_URL}${karya.KaryaDigital.url}`
+                          : null
+                      }
+                    />
                   </div>
                 </Card>
               </div>
@@ -132,8 +122,8 @@ export function SectionCarousel() {
           <DotButton
             key={index}
             onClick={() => onDotButtonClick(index)}
-            className={`h-2 w-2 rounded-full ${
-              index === selectedIndex ? "bg-primary" : "bg-gray-400"
+            className={`h-2 w-2 rounded-full transition-all ${
+              index === selectedIndex ? "bg-primary w-4" : "bg-gray-400"
             }`}
           />
         ))}

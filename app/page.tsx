@@ -24,6 +24,12 @@ export default async function Page() {
   const homePage = await client.single('karya-home-page').find()
   console.log(homePage.data)
 
+  // 1. Transform the array data first
+const formattedKarya = karya.data.slice(0, 4);
+
+// 2. Transform the single object data
+const formattedWelcomeHero = homePage.data;
+
 
   
   return (
@@ -56,11 +62,15 @@ export default async function Page() {
         <div className="@container/main flex flex-1 flex-col gap-2">
           <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
             <HeroCarousel 
-              karyaCarousel = {karya.data.slice(0,4)}
-              welcomeHero = {homePage.data}
+              karyaCarousel={formattedKarya}
+              welcomeHero={formattedWelcomeHero}
             />
-            {/* <SectionCarousel /> */}
-            {/* <SectionCards /> */}
+            <SectionCarousel 
+              karyaCarousel = {karya.data}
+            />
+            <SectionCards 
+              testimoni-testimoni = {}
+            />
           </div>
         </div>
       </main>
