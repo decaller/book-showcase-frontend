@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { IconBooks } from "@tabler/icons-react";
+import { IconCategory } from "@tabler/icons-react";
 
 export function SiteHeader() {
   return (
@@ -7,7 +7,7 @@ export function SiteHeader() {
       <div className="container flex h-14 items-center">
         <div className="ml-10 mr-4 flex">
           <Link href="/" className="flex items-center space-x-2">
-            <IconBooks className="h-6 w-6" />
+            <IconCategory className="h-6 w-6" />
             <span className="font-bold">Karya SMP IT Insan Taqwa</span>
           </Link>
         </div>
@@ -21,10 +21,10 @@ export function SiteHeader() {
               Home
             </Link>
             <Link
-              href="/books"
+              href="/works"
               className="transition-colors hover:text-foreground/80 text-foreground/60"
             >
-              All Books
+              All Works
             </Link>
             <Link
               href="/testimonials"

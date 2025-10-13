@@ -58,24 +58,24 @@ export function HeroCarousel() {
                         <Button size="lg">Explore Works</Button>
                       </div>
                     ) : (
-                      // Other slides: Book Showcase
+                      // Other slides: Work Showcase
                       <div className="grid grid-cols-1 md:grid-cols-5 gap-8 items-center">
                         <div className="md:col-span-2 flex justify-center">
                           <Image
                             width={60}
                             height={90}
                             src="https://placehold.co/600x900"
-                            alt="Book Cover"
+                            alt="Work Cover"
                             className="rounded-lg shadow-2xl w-auto max-h-[40vh]"
                             unoptimized
                           />
                         </div>
                         <div className="md:col-span-3 text-center md:text-left">
                           <h1 className="text-3xl md:text-5xl font-bold mb-4">
-                            The new book you have been waiting for
+                            The new work you have been waiting for
                           </h1>
                           <p className="text-md md:text-lg mb-8">
-                            Discover the most exciting book of the year. A story
+                            Discover the most exciting work of the year. A story
                             of adventure, mystery, and romance.
                           </p>
                           <Button size="lg">Buy Now</Button>

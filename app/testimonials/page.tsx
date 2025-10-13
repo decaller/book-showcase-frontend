@@ -17,66 +17,66 @@ const testimonials = [
     position: "Class IX Student",
     testimony:
       "This project taught me so much about storytelling. I'm proud of what our team accomplished.",
-    bookTitle: "Echoes of the Past",
-    bookImage:
+    workTitle: "Echoes of the Past",
+    workImage:
       "https://placehold.co/400x600/6366f1/FFFFFF?text=Echoes+of+the+Past",
     image: "https://github.com/shadcn.png",
-    bookLink: "#",
+    workLink: "#",
   },
   {
     name: "Citra Kirana",
     position: "Class VIII Student",
     testimony:
       "Working on 'Cybernetic Dreams' was a challenging yet incredibly rewarding experience. It pushed my creative limits.",
-    bookTitle: "Cybernetic Dreams",
-    bookImage:
+    workTitle: "Cybernetic Dreams",
+    workImage:
       "https://placehold.co/400x600/ec4899/FFFFFF?text=Cybernetic+Dreams",
     image: "https://github.com/shadcn.png",
-    bookLink: "#",
+    workLink: "#",
   },
   {
     name: "Bayu Aji",
     position: "Class IX Student",
     testimony:
       "I never thought I could write a story like this. The guidance from our teachers was invaluable.",
-    bookTitle: "Jungle Whispers",
-    bookImage:
+    workTitle: "Jungle Whispers",
+    workImage:
       "https://placehold.co/400x600/22c55e/FFFFFF?text=Jungle+Whispers",
     image: "https://github.com/shadcn.png",
-    bookLink: "#",
+    workLink: "#",
   },
   {
     name: "Rina Amelia",
     position: "Class VII Student",
     testimony:
       "Collaborating with my friends on 'The Last Archipelago' was the best part. We learned to combine our ideas.",
-    bookTitle: "The Last Archipelago",
-    bookImage:
+    workTitle: "The Last Archipelago",
+    workImage:
       "https://placehold.co/400x600/f97316/FFFFFF?text=The+Last+Archipelago",
     image: "https://github.com/shadcn.png",
-    bookLink: "#",
+    workLink: "#",
   },
   {
     name: "Farhan Ghifari",
     position: "Class VIII Student",
     testimony:
       "Researching for 'Secrets of the Silk Road' felt like a real adventure into history. It was fascinating.",
-    bookTitle: "Secrets of the Silk Road",
-    bookImage:
+    workTitle: "Secrets of the Silk Road",
+    workImage:
       "https://placehold.co/400x600/14b8a6/FFFFFF?text=Secrets+of+the+Silk+Road",
     image: "https://github.com/shadcn.png",
-    bookLink: "#",
+    workLink: "#",
   },
   {
     name: "Nadia Santika",
     position: "Class IX Student",
     testimony:
       "This platform gives our hard work a real voice. It's amazing to see our stories published and shared.",
-    bookTitle: "City of a Thousand Lights",
-    bookImage:
+    workTitle: "City of a Thousand Lights",
+    workImage:
       "https://placehold.co/400x600/f59e0b/FFFFFF?text=City+of+Lights",
     image: "https://github.com/shadcn.png",
-    bookLink: "#",
+    workLink: "#",
   },
 ];
 
@@ -120,14 +120,14 @@ export default function AllTestimonialsPage() {
                 <Image
                   width={50}
                   height={75}
-                  src={testimonial.bookImage}
-                  alt={`Cover of ${testimonial.bookTitle}`}
+                  src={testimonial.workImage}
+                  alt={`Cover of ${testimonial.workTitle}`}
                   className="rounded-md object-cover"
                   unoptimized
                 />
                 <div className="flex flex-col items-start gap-1">
                   <h3 className="font-bold text-base">
-                    {testimonial.bookTitle}
+                    {testimonial.workTitle}
                   </h3>
                   <CheckDownloadButton/>
                 </div>

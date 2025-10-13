@@ -13,10 +13,10 @@ export function SiteFooter() {
             Home
           </Link>
           <Link
-            href="/books"
+            href="/works"
             className="transition-colors hover:text-foreground"
           >
-            All Books
+            All Works
           </Link>
           <Link
             href="/testimonials"

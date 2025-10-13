@@ -14,41 +14,41 @@ import { DotButton, useDotButton } from "@/components/ui/dots";
 import { Button } from "@/components/ui/button";
 import { CheckDownloadButton } from "./check-download-button";
 
-const books = [
+const works = [
   {
     title: "The Shadow of the Wind",
     writer: "Carlos Ruiz Zafón",
-    image: "https://placehold.co/300x450/333/EFEFEF?text=Book+1",
+    image: "https://placehold.co/300x450/333/EFEFEF?text=Work+1",
     link: "#",
   },
   {
     title: "Circe",
     writer: "Madeline Miller",
-    image: "https://placehold.co/300x450/333/EFEFEF?text=Book+2",
+    image: "https://placehold.co/300x450/333/EFEFEF?text=Work+2",
     link: "#",
   },
   {
     title: "Project Hail Mary",
     writer: "Andy Weir",
-    image: "https://placehold.co/300x450/333/EFEFEF?text=Book+3",
+    image: "https://placehold.co/300x450/333/EFEFEF?text=Work+3",
     link: "#",
   },
   {
     title: "The Midnight Library",
     writer: "Matt Haig",
-    image: "https://placehold.co/300x450/333/EFEFEF?text=Book+4",
+    image: "https://placehold.co/300x450/333/EFEFEF?text=Work+4",
     link: "#",
   },
   {
     title: "Klara and the Sun",
     writer: "Kazuo Ishiguro",
-    image: "https://placehold.co/300x450/333/EFEFEF?text=Book+5",
+    image: "https://placehold.co/300x450/333/EFEFEF?text=Work+5",
     link: "#",
   },
   {
     title: "Anxious People",
     writer: "Fredrik Backman",
-    image: "https://placehold.co/300x450/333/EFEFEF?text=Book+6",
+    image: "https://placehold.co/300x450/333/EFEFEF?text=Work+6",
     link: "#",
   },
 ];
@@ -77,7 +77,7 @@ export function SectionCarousel() {
         className="w-full"
       >
         <CarouselContent>
-          {books.map((book, index) => (
+          {works.map((work, index) => (
             <CarouselItem
               key={index}
               className="basis-full md:basis-1/2 lg:basis-1/3"
@@ -100,19 +100,19 @@ export function SectionCarousel() {
                     <Image
                       width={96}
                       height={144}
-                      src={book.image}
-                      alt={`Cover of ${book.title}`}
+                      src={work.image}
+                      alt={`Cover of ${work.title}`}
                       unoptimized
                       // 1. w-24: Sets a fixed width.
-                      // 2. filter drop-shadow-lg: Adds the realistic shadow directly to the book image.
+                      // 2. filter drop-shadow-lg: Adds the realistic shadow directly to the work image.
                       className="w-24 h-auto rounded-md object-cover filter drop-shadow-lg flex-shrink-0"
                     />
                     <div className="pt-12 mt-5">
                       {" "}
                       {/* Adds padding to align text nicely within the card */}
-                      <h3 className="font-bold text-md">{book.title}</h3>
+                      <h3 className="font-bold text-md">{work.title}</h3>
                       <p className="text-sm text-muted-foreground mt-1">
-                        {book.writer}
+                        {work.writer}
                       </p>
                     </div>
                   </div>
