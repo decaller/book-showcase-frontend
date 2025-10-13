@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { IconDownload } from "@tabler/icons-react";
 import { ShareButton } from "@/components/share-button";
 
+
 // Type definition for a single photo in the gallery
 type Photo = {
   id: number;
@@ -27,6 +28,7 @@ type MediaFile = {
 
 // Type definition for the main 'karya' object
 type Karya = {
+  TipePembuat: string;
   Nama: string;
   Pembuat: string;
   DeskripsiLengkap: string;
@@ -91,7 +93,7 @@ export default async function WorkDetailPage({ params }: { params: { slug: strin
             {karya.Nama}
           </h1>
           <p className="mt-2 text-xl text-muted-foreground">
-            Oleh {karya.Pembuat}
+            Oleh {karya.Pembuat}, {karya.TipePembuat.toLowerCase()} SMP IT Insan Taqwa
           </p>
 
           <Separator className="my-8" />
@@ -123,23 +125,6 @@ export default async function WorkDetailPage({ params }: { params: { slug: strin
           </div>
         </div>
       </div>
-
-      {/* Author Information Card */}
-      <Card className="mt-16">
-        <CardHeader>
-          <CardTitle>Tentang Pembuat</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="flex items-start gap-6">
-            <div>
-              <h3 className="text-lg font-semibold">{karya.Pembuat}</h3>
-              <p className="text-muted-foreground">
-                {karya.DeskripsiSingkat}
-              </p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
 
       {/* Bonus: Displaying the Photo Gallery */}
       <div className="mt-16">

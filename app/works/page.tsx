@@ -12,18 +12,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { CheckDownloadButton } from "@/components/check-download-button";
 
-const realData = [
-  {
-    "Nama": "Buku Contoh",
-    "TanggalPembuatan": "2025-09-01",
-    "TipePembuat": "Siswa",
-    "DeskripsiSingkat": "Matan Abu Syuja, yang juga dikenal dengan nama Al-Ghayah wa At-Taqrib atau Mukhtashar Abu Syuja, adalah sebuah kitab fikih ringkas yang menjadi salah satu rujukan utama bagi para penuntut ilmu dalam mazhab Syafi'i, terutama di kalangan pesantren di Indonesia.",
-    "TipeKarya": "Buku",
-    "CoverKarya": {
-      "url": "/uploads/covermtn_aby_shjae_6899c9eaeb.png",
-    }
-  }
-]
 
 export default async function AllWorksPage() {
 
