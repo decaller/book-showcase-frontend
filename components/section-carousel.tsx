@@ -54,7 +54,7 @@ export function SectionCarousel({ karyaCarousel }: SectionCarouselProps) {
       <div className="flex items-center justify-between gap-4 mb-8">
         <h2 className="text-3xl font-bold">Karya-karya</h2>
         <Button variant="outline" asChild>
-           <Link href="/karya">View All</Link>
+           <Link href="/works">Lihat Semua</Link>
         </Button>
       </div>
       <Carousel

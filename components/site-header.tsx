@@ -28,27 +28,36 @@ export async function SiteHeader() {
 
         <div className="flex flex-1 items-center justify-end space-x-4">
           <nav className="flex items-center space-x-6 text-sm font-medium">
+            {/* This link will always be visible */}
             <Link
               href="/"
-              className="transition-colors hover:text-foreground/80 text-foreground"
+              className="hidden transition-colors hover:text-foreground/80 text-foreground lg:inline"
             >
               Home
             </Link>
+            
+            {/* This link will also always be visible */}
             <Link
               href="/works"
               className="transition-colors hover:text-foreground/80 text-foreground/60"
             >
               {nav.data.JudulKarya}
             </Link>
+
+            {/* --- These links will be hidden on medium screens and below --- */}
+            
+            {/* Hidden by default, then displayed as an inline element on 'lg' screens and larger */}
             <Link
               href="/testimonials"
-              className="transition-colors hover:text-foreground/80 text-foreground/60"
+              className="hidden transition-colors hover:text-foreground/80 text-foreground/60 lg:inline"
             >
               {nav.data.JudulTestimoni}
             </Link>
+
+            {/* Also hidden by default, and shown on 'lg' and up */}
             <Link
               href="/about"
-              className="transition-colors hover:text-foreground/80 text-foreground/60"
+              className="hidden transition-colors hover:text-foreground/80 text-foreground/60 lg:inline"
             >
               {nav.data.JudulAbout}
             </Link>

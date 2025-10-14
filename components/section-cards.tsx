@@ -52,7 +52,7 @@ export function SectionCards({ testimoni }: SectionCardsProps) {
         <h2 className="text-3xl font-bold">Testimonials</h2>
         {/* Make the button a link to a relevant page */}
         <Button variant="outline" asChild>
-          <Link href="/testimoni">View All</Link>
+          <Link href="/testimonials">Lihat Semua</Link>
         </Button>
       </div>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
