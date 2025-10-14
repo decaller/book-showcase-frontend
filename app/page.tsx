@@ -206,6 +206,7 @@ export default async function Page() {
 // }
 
   const testimoni = await client.collection("testimoni-testimoni").find({
+    pagination : {pageSize:4},
     populate: {
       karya: {
         populate: ["CoverKarya", "KaryaDigital"],
