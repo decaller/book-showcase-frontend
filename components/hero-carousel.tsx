@@ -116,7 +116,7 @@ export function HeroCarousel({ karyaCarousel, welcomeHero }: HeroCarouselProps) 
                             {welcomeHero.DeskripsiHero}
                           </p>
                           <Button size="lg" asChild>
-                            <Link href="/karya">Lihat Seluruh Karya</Link>
+                            <Link href="/works">Lihat Seluruh Karya</Link>
                           </Button>
                         </div>
                       ) : (
