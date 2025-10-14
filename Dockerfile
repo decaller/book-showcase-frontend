@@ -24,12 +24,26 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# Next.js collects completely anonymous telemetry data about general usage.
-# Learn more here: https://nextjs.org/telemetry
-# Uncomment the following line in case you want to disable telemetry during the build.
+# Next.js telemetry ENV can stay here.
 # ENV NEXT_TELEMETRY_DISABLED=1
 
-RUN \
+# --- START: ADDED SECTION ---
+
+# 1. Accept the public build argument passed from your build service UI
+ARG NEXT_PUBLIC_STRAPI_API_URL
+
+# 2. Set it as an environment variable so your Next.js app can use it during the build
+ENV NEXT_PUBLIC_STRAPI_API_URL=$NEXT_PUBLIC_STRAPI_API_URL
+
+# --- END: ADDED SECTION ---
+
+
+# 3. This RUN command is modified to mount secrets and then build
+RUN --mount=type=secret,id=STRAPI_API_URL --mount=type=secret,id=STRAPI_API_TOKEN \
+  # Make the secrets available as environment variables *only* for this command
+  export STRAPI_API_URL=$(cat /run/secrets/STRAPI_API_URL) && \
+  export STRAPI_API_TOKEN=$(cat /run/secrets/STRAPI_API_TOKEN) && \
+  # Your original build script
   if [ -f yarn.lock ]; then yarn run build; \
   elif [ -f package-lock.json ]; then npm run build; \
   elif [ -f pnpm-lock.yaml ]; then corepack enable pnpm && pnpm run build; \
